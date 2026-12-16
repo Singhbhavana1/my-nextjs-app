@@ -1,13 +1,17 @@
 
+import Image from "next/image";
+
 export default function ProductDetails({ product }) {
   return (
     <div className="max-w-5xl mx-auto px-6 py-12">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
 
         <div className="bg-white border rounded-xl p-8">
-          <img
+          <Image
             src={product.image}
             alt={product.title}
+            width={500}
+            height={500}
             className="w-full h-80 object-contain"
           />
         </div>

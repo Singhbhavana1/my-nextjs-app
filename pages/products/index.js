@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Products({ products }) {
   return (
@@ -14,9 +15,11 @@ export default function Products({ products }) {
             key={product.id}
             className="border rounded-xl p-5 shadow-sm hover:shadow-lg transition"
           >
-            <img
+            <Image
               src={product.image}
               alt={product.title}
+              width={300}
+              height={300}
               className="w-full h-48 object-contain mb-4"
             />
 
@@ -30,6 +33,7 @@ export default function Products({ products }) {
 
             <Link
               href={`/products/${product.id}`}
+              prefetch={true}
               className="text-blue-600 hover:underline"
             >
               View Details →
@@ -49,9 +53,9 @@ export async function getStaticProps() {
   const products = await response.json();
 
   return {
-  props: {
-    products,
-  },
-  revalidate: 60,
-};
+    props: {
+      products,
+    },
+    revalidate: 60,
+  };
 }
