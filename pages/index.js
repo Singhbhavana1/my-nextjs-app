@@ -1,35 +1,49 @@
 
-import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function Home() {
-  return (
-    <div className="min-h-[70vh] flex flex-col justify-center items-center text-center px-6">
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(true);
 
-      <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+  useEffect(() => {
+    async function fetchMessage() {
+      try {
+        const response = await fetch("/api/hello");
+        const data = await response.json();
+
+        setMessage(data.message);
+      } catch (error) {
+        setMessage("Unable to fetch API message.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchMessage();
+  }, []);
+
+  return (
+    <div className="max-w-5xl mx-auto px-6 py-20 text-center">
+      <h1 className="text-4xl font-bold text-gray-900 mb-6">
         Welcome to MyNextApp!
       </h1>
 
-      <p className="text-gray-600 text-lg mb-8 max-w-xl">
-        Explore our website to learn more about us,
-        get in touch, and read our latest blogs.
+      <p className="text-gray-600 text-lg mb-8">
+        Learn Next.js with practical projects.
       </p>
 
-      <div className="flex flex-wrap gap-4 justify-center">
+      <div className="bg-blue-50 rounded-xl p-6">
+        <h2 className="text-xl font-semibold mb-3">
+          Custom API Response
+        </h2>
 
-        <Link
-          href="/about"
-          className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700"
-        >
-          About Us
-        </Link>
-
-        <Link
-          href="/blog"
-          className="bg-gray-900 text-white px-6 py-3 rounded-lg hover:bg-gray-700"
-        >
-          Explore Blog
-        </Link>
-
+        {loading ? (
+          <p>Loading...</p>
+        ) : (
+          <p className="text-blue-700 font-medium">
+            {message}
+          </p>
+        )}
       </div>
     </div>
   );

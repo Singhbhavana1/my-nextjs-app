@@ -1,37 +1,197 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MyNextApp – Next.js Learning Project
 
-## Getting Started
+A responsive Next.js application built using the **Pages Router**, demonstrating routing, reusable components, data fetching strategies, API routes, and client-side rendering.
 
-First, run the development server:
+## 🚀 Live Demo
+
+**Vercel Deployment:**  
+https://my-nextjs-app-one-brown.vercel.app/
+
+## 🛠️ Technologies Used
+
+- Next.js 16
+- React.js
+- JavaScript
+- Tailwind CSS
+- SWR
+- REST APIs
+- Git & GitHub
+- Vercel
+
+## 📌 Project Features
+
+### Assignment 1: Getting Started & Routing
+
+- Created a Next.js application using the Pages Router.
+- Implemented file-based routing.
+- Created Home, About, and Contact pages.
+- Built reusable Header, Footer, and Layout components.
+- Implemented active navigation links.
+- Created a contact form with controlled inputs and submission feedback.
+- Implemented a dynamic blog system.
+
+**Blog Features:**
+- Blog listing page.
+- Dynamic blog detail pages using `[id].js`.
+- `getStaticPaths()` for generating blog routes.
+- `getStaticProps()` for fetching blog data at build time.
+- Centralized blog data management.
+
+### Assignment 2: Data Fetching & API Routes
+
+#### 1. Products Page – Static Site Generation (SSG)
+
+- Fetches product data from Fake Store API.
+- Uses `getStaticProps()` to generate static pages.
+- Displays product titles, prices, and images.
+- Uses a responsive product grid.
+- Implements Incremental Static Regeneration (ISR) with a 60-second revalidation period.
+
+#### 2. Product Details – Server-Side Rendering (SSR)
+
+- Implements dynamic product routes using `/products/[id]`.
+- Uses `getServerSideProps()` to fetch product details at request time.
+- Displays product title, description, category, price, and image.
+- Handles unavailable products with a 404 response.
+
+#### 3. Dashboard – Client-Side Rendering (CSR)
+
+- Fetches posts from JSONPlaceholder API.
+- Uses the SWR library for client-side data fetching.
+- Displays a list of post titles.
+- Automatically refreshes data every 10 seconds.
+- Includes loading and error states.
+
+#### 4. Custom API Route
+
+- Created a custom API endpoint at `/api/hello`.
+- Returns a JSON response:
+  ```json
+  {
+    "message": "Hello from Next.js API Route!"
+  }
+  ```
+- Fetches the custom API from the homepage and displays the response.
+
+## 📂 Project Structure
+
+```text
+my-nextjs-app/
+│
+├── components/
+│   ├── Header.js
+│   ├── Footer.js
+│   └── Layout.js
+│
+├── data/
+│   └── blogs.js
+│
+├── pages/
+│   ├── api/
+│   │   └── hello.js
+│   ├── blog/
+│   │   ├── index.js
+│   │   └── [id].js
+│   ├── products/
+│   │   ├── index.js
+│   │   └── [id].js
+│   ├── _app.js
+│   ├── index.js
+│   ├── about.js
+│   ├── contact.js
+│   └── dashboard.js
+│
+├── styles/
+│   └── globals.css
+│
+├── package.json
+└── README.md
+```
+
+## 🔗 Application Routes
+
+| Route | Description |
+|---|---|
+| `/` | Home page with custom API response |
+| `/about` | About page |
+| `/contact` | Contact form |
+| `/blog` | Blog listing |
+| `/blog/[id]` | Dynamic blog details |
+| `/products` | Products page (SSG + ISR) |
+| `/products/[id]` | Product details (SSR) |
+| `/dashboard` | Dashboard (CSR with SWR) |
+| `/api/hello` | Custom API endpoint |
+
+## 📚 Next.js Concepts Practiced
+
+| Concept | Implementation |
+|---|---|
+| File-Based Routing | Pages Router |
+| Dynamic Routing | `[id].js` |
+| Static Site Generation | `getStaticProps()` |
+| Dynamic Static Routes | `getStaticPaths()` |
+| Server-Side Rendering | `getServerSideProps()` |
+| Incremental Static Regeneration | `revalidate: 60` |
+| Client-Side Rendering | React Hooks + SWR |
+| API Routes | `pages/api/hello.js` |
+| Reusable Components | Header, Footer, Layout |
+| Styling | Tailwind CSS |
+
+## ⚙️ Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+```
+
+### 2. Navigate to the project directory
+
+```bash
+cd my-nextjs-app
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 5. Open in your browser
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🏗️ Production Build
 
-## Learn More
+To create an optimized production build:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+To run the production server:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm start
+```
 
-## Deploy on Vercel
+## 🌐 Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This project is deployed using **Vercel**.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# my-nextjs-app
+Live URL: https://my-nextjs-app-one-brown.vercel.app/
+
+---
+
+**Project:** MyNextApp  
+**Framework:** Next.js  
+**Routing:** Pages Router  
+**Deployment:** Vercel
+
+Built as part of hands-on Next.js learning and assignment practice.

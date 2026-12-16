@@ -5,12 +5,14 @@ import { useRouter } from "next/router";
 const Header = () => {
   const router = useRouter();
 
-  const navLinks = [
-    { name: "Home", path: "/" },
-    { name: "About", path: "/about" },
-    { name: "Contact", path: "/contact" },
-    { name: "Blog", path: "/blog" },
-  ];
+const navLinks = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+  { name: "Contact", path: "/contact" },
+  { name: "Blog", path: "/blog" },
+  { name: "Products", path: "/products" },
+  { name: "Dashboard", path: "/dashboard" },
+];
 
   return (
     <header className="bg-white shadow-md">
